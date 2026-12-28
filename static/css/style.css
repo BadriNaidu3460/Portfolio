@@ -1,0 +1,198 @@
+:root {
+  --paper: #f5f7fa;
+  --ink: #16213a;
+  --muted: #5b6579;
+  --line: #d6dce6;
+  --accent: #2748d8;
+  --accent-soft: #e3e9fd;
+  --side-w: 300px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1, h2, h3, .name {
+  font-family: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.2;
+  margin: 0;
+}
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+p { margin: 0 0 .35rem; }
+.muted { color: var(--muted); }
+
+/* Layout: fixed sidebar on desktop, stacked on mobile */
+.layout { display: block; }
+.side {
+  padding: 1.5rem 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+.role { color: var(--muted); margin: .25rem 0 1.25rem; }
+.side nav { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; margin-bottom: 1.25rem; }
+.side nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
+.side nav a:hover { color: var(--accent); }
+.side-links { display: flex; gap: .6rem; }
+.btn {
+  display: inline-block;
+  padding: .5rem 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.btn:hover { background: var(--ink); color: var(--paper); }
+
+.content { padding: 2rem 1.25rem 4rem; max-width: 46rem; }
+section { margin-bottom: 3.25rem; }
+h2 { font-size: 1.5rem; margin-bottom: 1.1rem; }
+h3 { font-size: 1.125rem; }
+
+@media (min-width: 900px) {
+  .side {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--side-w);
+    padding: 3rem 2rem;
+    border-bottom: 0;
+    border-right: 1px solid var(--line);
+  }
+  .side nav { flex-direction: column; gap: .5rem; }
+  .content { margin-left: var(--side-w); padding: 4rem 3rem 6rem; }
+}
+
+/* Intro */
+.intro h1 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 500; max-width: 30ch; }
+.meta { margin-top: 1rem; color: var(--muted); }
+
+/* Education timeline (a real sequence, so a timeline fits) */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0 0 1.5rem 1.25rem; position: relative; }
+.timeline li::before {
+  content: "";
+  position: absolute; left: -7px; top: .45rem;
+  width: 12px; height: 12px;
+  background: var(--paper); border: 2px solid var(--accent); border-radius: 50%;
+}
+.years { color: var(--muted); font-weight: 600; font-size: .95rem; padding-top: .15rem; }
+@media (max-width: 520px) {
+  .timeline li { grid-template-columns: 1fr; gap: .1rem; }
+}
+
+/* Skills */
+.skill-group { margin-bottom: 1.25rem; }
+.skill-group h3 { margin-bottom: .5rem; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; }
+.chips li {
+  background: var(--accent-soft);
+  color: var(--ink);
+  padding: .2rem .8rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: .95rem;
+}
+.chips.small li { font-size: .85rem; padding: .1rem .65rem; }
+
+/* Languages */
+.langs { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; max-width: 22rem; }
+.langs li { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+
+/* Projects */
+.project { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.project h3 { margin-bottom: .4rem; }
+.project .chips { margin: .75rem 0; }
+.text-link { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+.photo {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--accent-soft);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* ---------- Colors ---------- */
+body { background: #eef1f8; }
+
+/* Dark sidebar */
+.side { background: #16213a; border-color: #16213a; }
+.side .name { color: #ffffff; }
+.side .role { color: #a9b6d6; }
+.side nav a { color: #dbe3f7; position: relative; transition: color .25s ease; }
+.side nav a:hover { color: #9db4ff; }
+.side nav a::after {            /* underline that grows on hover */
+  content: "";
+  position: absolute; left: 0; bottom: -2px;
+  width: 100%; height: 2px;
+  background: #9db4ff;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .3s ease;
+}
+.side nav a:hover::after { transform: scaleX(1); }
+.side .btn {
+  color: #ffffff; border-color: #9db4ff;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.side .btn:hover { background: #9db4ff; color: #16213a; transform: translateY(-2px); }
+.photo { border-color: #9db4ff; transition: transform .4s ease, border-color .3s ease; }
+.photo:hover { transform: scale(1.05); border-color: #ffffff; }
+
+/* Smaller intro text (your summary is long) */
+.intro h1 { font-size: clamp(1.2rem, 2vw, 1.6rem); line-height: 1.5; max-width: 42ch; }
+
+/* ---------- Hover transitions ---------- */
+.chips li { transition: background-color .25s ease, color .25s ease, transform .25s ease; }
+.chips li:hover { background: var(--accent); color: #ffffff; transform: translateY(-2px); }
+
+.project {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+  transition: transform .3s ease, box-shadow .3s ease, border-left-color .3s ease;
+}
+.project:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(22, 33, 58, .12);
+  border-left-color: #16213a;
+}
+
+.timeline li::before { transition: background-color .25s ease, transform .25s ease; }
+.timeline li:hover::before { background: var(--accent); transform: scale(1.3); }
+
+.langs li { transition: border-color .25s ease, padding-left .25s ease; }
+.langs li:hover { border-color: var(--accent); padding-left: .5rem; }
+
+/* ---------- Sections fade in as you scroll ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

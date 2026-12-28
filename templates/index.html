@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="intro">
+  <h1>{{ profile.summary }}</h1>
+  <p class="meta">{{ profile.location }}. <a href="mailto:{{ profile.email }}">{{ profile.email }}</a></p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ol class="timeline">
+    {% for e in education %}
+    <li>
+      <span class="years">{{ e.years }}</span>
+      <div>
+        <h3>{{ e.degree }}</h3>
+        <p>{{ e.school }}</p>
+        <p class="muted">{{ e.detail }}</p>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  {% for group, items in skills.items() %}
+  <div class="skill-group">
+    <h3>{{ group }}</h3>
+    <ul class="chips">
+      {% for s in items %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+</section>
+
+<section id="languages">
+  <h2>Languages</h2>
+  <ul class="langs">
+    {% for l in languages %}
+    <li><strong>{{ l.name }}</strong> <span class="muted">{{ l.level }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  {% for p in projects %}
+  <article class="project">
+    <h3>{{ p.title }}</h3>
+    <p>{{ p.description }}</p>
+    <ul class="chips small">
+      {% for t in p.tech %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+    {% if p.url %}<a class="text-link" href="{{ p.url }}" target="_blank" rel="noopener">View code</a>{% endif %}
+  </article>
+  {% endfor %}
+</section>
+
+{% endblock %}

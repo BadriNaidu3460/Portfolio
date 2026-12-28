@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ profile.name }} | Portfolio{% endblock %}</title>
+  <meta name="description" content="{{ profile.summary }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const sections = document.querySelectorAll(".content section");
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!calm && "IntersectionObserver" in window) {
+      sections.forEach(s => s.classList.add("reveal"));
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12 });
+      sections.forEach(s => io.observe(s));
+    }
+  });
+</script>
+</head>
+<body>
+  <div class="layout">
+    <header class="side">
+      <img class="photo" src="{{ url_for('static', filename='images/profile.jpg') }}" alt="Photo of {{ profile.name }}">
+      <a class="name" href="{{ url_for('home') }}">{{ profile.name }}</a>
+      <p class="role">{{ profile.title }}</p>
+      <nav aria-label="Sections">
+        <a href="{{ url_for('home') }}#education">Education</a>
+        <a href="{{ url_for('home') }}#skills">Skills</a>
+        <a href="{{ url_for('home') }}#languages">Languages</a>
+        <a href="{{ url_for('home') }}#projects">Projects</a>
+      </nav>
+      <div class="side-links">
+        <a class="btn" href="{{ url_for('linkedin') }}" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="{{ url_for('github') }}" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+    <main class="content">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
